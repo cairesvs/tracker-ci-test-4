@@ -1,0 +1,19 @@
+name: Checks
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+jobs:
+  quick:
+    if: true
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 1
+  full:
+    if: github.event.pull_request.draft == false
+    needs: quick
+    strategy:
+      matrix:
+        part: [1, 2]
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 20
