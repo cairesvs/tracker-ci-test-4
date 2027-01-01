@@ -1,8 +1,0 @@
-name: Reusable
-on: workflow_call
-jobs:
-  full:
-    if: github.event.pull_request.draft == false
-    runs-on: ubuntu-latest
-    steps:
-      - run: sleep 1
