@@ -1,0 +1,10 @@
+name: Checks
+on:
+  pull_request:
+    types: [opened, synchronize]
+jobs:
+  quick:
+    if: true
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 1
