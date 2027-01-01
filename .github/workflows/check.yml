@@ -1,0 +1,10 @@
+name: Checks
+on:
+  pull_request:
+    types: [ready_for_review]
+jobs:
+  late:
+    if: true
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 45
